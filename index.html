@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfólio pessoal focado em tecnologia, infraestrutura, desenvolvimento e visão de negócios."
+  />
+  <title>Portfólio - Alan ML | Tecnologia, Infraestrutura e Negócios</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23121212'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%2310B981' font-family='Arial,sans-serif' font-size='23' font-weight='800'%3EAML%3C/text%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23121212'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%2310B981' font-family='Arial,sans-serif' font-size='23' font-weight='800'%3EAML%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fontes e ícones via CDN para manter o arquivo simples e executável no navegador. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root {
+      --bg: #121212;
+      --surface: #1a1a1a;
+      --surface-soft: #202020;
+      --line: #303030;
+      --text: #f5f5f5;
+      --muted: #b5b5b5;
+      --muted-strong: #d8d8d8;
+      --accent: #10b981;
+      --accent-strong: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      --radius: 8px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      letter-spacing: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(16, 185, 129, 0.05), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page-shell {
+      width: min(100% - 2rem, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(18, 18, 18, 0.86);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 4.5rem;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-strong);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .language-toggle {
+      display: inline-flex;
+      min-height: 2.4rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.7rem;
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--accent-strong);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background 180ms ease;
+    }
+
+    .language-toggle:hover,
+    .language-toggle:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .language-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(18px);
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 220ms ease,
+        visibility 220ms ease;
+    }
+
+    .language-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body.is-choosing-language {
+      overflow: hidden;
+    }
+
+    .language-card {
+      width: min(100%, 34rem);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .language-kicker {
+      display: inline-flex;
+      margin-bottom: 0.8rem;
+      color: var(--accent-strong);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .language-card h2 {
+      margin-bottom: 0.8rem;
+      font-size: 1.85rem;
+    }
+
+    .language-card p {
+      color: var(--muted);
+    }
+
+    .language-options {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .language-option {
+      display: inline-flex;
+      min-height: 3.4rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        background 180ms ease;
+    }
+
+    .language-option:hover,
+    .language-option:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.48);
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent-strong);
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .hero {
+      display: grid;
+      align-items: center;
+      min-height: calc(100vh - 4.5rem);
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: var(--radius);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--accent-strong);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .eyebrow i {
+      font-size: 0.75rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--text);
+      line-height: 1.12;
+    }
+
+    h1 {
+      max-width: 13ch;
+      font-size: 2.45rem;
+      font-weight: 800;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-copy {
+      max-width: 42rem;
+      color: var(--muted-strong);
+      font-size: 1.05rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 3.15rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 0.85rem 1.2rem;
+      font-weight: 800;
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background 180ms ease,
+        color 180ms ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #07130f;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--accent-strong);
+    }
+
+    .btn-secondary {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: rgba(16, 185, 129, 0.52);
+      color: var(--accent-strong);
+    }
+
+    .profile-card {
+      position: relative;
+      width: min(100%, 25rem);
+      margin: 0 auto;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      box-shadow: var(--shadow);
+    }
+
+    .profile-frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2 / 3;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      filter: saturate(0.92) contrast(1.05);
+    }
+
+    .profile-note {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      background: rgba(18, 18, 18, 0.76);
+    }
+
+    .profile-note i {
+      color: var(--accent-strong);
+      font-size: 1.25rem;
+    }
+
+    .profile-note strong {
+      display: block;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .profile-note span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .section-heading {
+      max-width: 44rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      margin-bottom: 0.8rem;
+      color: var(--accent-strong);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-heading p,
+    .lead {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .trajectory-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .story-panel,
+    .timeline-panel,
+    .education-card {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .story-panel {
+      padding: 1.5rem;
+    }
+
+    .story-panel p {
+      color: var(--muted-strong);
+      font-size: 1.04rem;
+    }
+
+    .timeline-panel {
+      display: grid;
+      gap: 1rem;
+      padding: 1.1rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .timeline-icon,
+    .card-icon,
+    .education-icon {
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .timeline-item span {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .service-card {
+      min-height: 100%;
+      padding: 1.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background 180ms ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.45);
+      background: #1d1d1d;
+    }
+
+    .card-icon {
+      margin-bottom: 1.2rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .skill-group {
+      padding: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .skill-group h3 {
+      margin-bottom: 1rem;
+      font-size: 1.08rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: var(--radius);
+      padding: 0.42rem 0.72rem;
+      background: rgba(16, 185, 129, 0.07);
+      color: var(--muted-strong);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition:
+        border-color 180ms ease,
+        color 180ms ease,
+        background 180ms ease;
+    }
+
+    .tag:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-strong);
+    }
+
+    .education-card {
+      display: grid;
+      gap: 1rem;
+      padding: 1.35rem;
+    }
+
+    .education-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .education-card h3 {
+      margin-bottom: 0.35rem;
+      font-size: 1.2rem;
+    }
+
+    .education-card p {
+      color: var(--muted);
+    }
+
+    .education-status {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.7rem;
+      color: var(--muted-strong);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #101010;
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-content {
+      display: grid;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .footer h2 {
+      margin-bottom: 0;
+      font-size: 2rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 0.7rem 1rem;
+      color: var(--muted-strong);
+      font-weight: 800;
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        background 180ms ease;
+    }
+
+    .social-link:hover,
+    .social-link:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--accent-strong);
+    }
+
+    .copyright {
+      color: #8f8f8f;
+      font-size: 0.88rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 700ms ease,
+        transform 700ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .language-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cta-row {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .btn {
+        width: auto;
+      }
+
+      h1 {
+        font-size: 3.35rem;
+      }
+
+      .hero-copy {
+        font-size: 1.15rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .section {
+        padding: 6.5rem 0;
+      }
+
+      .hero-grid,
+      .trajectory-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      h1 {
+        font-size: 4.2rem;
+      }
+
+      h2 {
+        font-size: 2.45rem;
+      }
+
+      .story-panel {
+        padding: 2rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="language-overlay" id="languageOverlay" role="dialog" aria-modal="true" aria-labelledby="languageTitle">
+    <div class="language-card">
+      <span class="language-kicker">Idioma / Language</span>
+      <h2 id="languageTitle">Escolha o idioma</h2>
+      <p>Select the language you prefer for this portfolio.</p>
+
+      <div class="language-options" aria-label="Escolha de idioma">
+        <button class="language-option" type="button" data-language-select="pt">
+          <i class="fa-solid fa-language" aria-hidden="true"></i>
+          Português
+        </button>
+        <button class="language-option" type="button" data-language-select="en">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          English
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav page-shell" aria-label="Navegação principal" data-i18n-aria-label="nav.aria">
+      <!-- Troque as iniciais abaixo pelas suas. -->
+      <a class="brand" href="#inicio" aria-label="Voltar ao início" data-i18n-aria-label="nav.backHome">
+        <span class="brand-mark"> AML </span>
+        <span>Alan Martins Leandro</span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="nav-links" aria-label="Links da página" data-i18n-aria-label="nav.linksAria">
+          <a href="#trajetoria" data-i18n="nav.trajectory">Trajetória</a>
+          <a href="#atuacao" data-i18n="nav.work">Atuação</a>
+          <a href="#habilidades" data-i18n="nav.skills">Habilidades</a>
+          <a href="#contato" data-i18n="nav.contact">Contato</a>
+        </div>
+
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Trocar idioma">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span data-i18n="nav.language">Idioma</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="page-shell hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">
+            <i class="fa-solid fa-circle" aria-hidden="true"></i>
+            <span data-i18n="hero.eyebrow">Olá, eu sou o Alan!</span>
+          </p>
+
+          <h1 data-i18n="hero.title">Unindo infraestrutura, desenvolvimento e visão de negócios para criar soluções que resolvem problemas reais.</h1>
+
+          <p class="hero-copy" data-i18n="hero.copy">
+            Tecnologia com repertório prático, olhar de produto e foco em entregar clareza, estabilidade e valor para pessoas e empresas.
+          </p>
+
+          <div class="cta-row" aria-label="Ações principais" data-i18n-aria-label="hero.actions">
+            <a class="btn btn-primary" href="#trajetoria">
+              <span data-i18n="hero.primaryCta">Conheça minha trajetória</span>
+              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn-secondary" href="mailto:alanmartinsleandro2k5@gmail.com">
+              <span data-i18n="hero.secondaryCta">Fale Comigo</span>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal" aria-label="Foto e posicionamento profissional" data-i18n-aria-label="profile.aria">
+          <div class="profile-frame">
+            <!-- Substitua Alan Leandro1.jpg pela sua foto. Se ela não existir, uma imagem remota será carregada como fallback. -->
+            <img
+              src="Alan Leandro1.jpg"
+              alt="Foto profissional de Alan Martins Leandro"
+              data-i18n-alt="profile.alt"
+              loading="eager"
+              decoding="async"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=720&q=80';"
+            />
+          </div>
+
+          <div class="profile-note">
+            <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+            <div>
+              <strong data-i18n="profile.noteTitle">Infraestrutura, código e negócios</strong>
+              <span data-i18n="profile.noteText">Tecnologia que inspira, Soluções que transformam.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="trajetoria">
+      <div class="page-shell">
+        <div class="section-heading reveal">
+          <span class="section-kicker" data-i18n="trajectory.kicker">Minha Trajetória</span>
+          <h2 data-i18n="trajectory.title">Tecnologia com contexto, execução e cada vez mais no mercado.</h2>
+        </div>
+
+        <div class="trajectory-grid">
+          <article class="story-panel reveal">
+            <p data-i18n="trajectory.story">
+              Tenho uma mentalidade focada em inovação e empreendedorismo. Minha jornada na tecnologia começou em 2022, quando passei a estudar e entender melhor esse mercado que cresce e se transforma a cada dia. Acredito na construção de tecnologias que resolvam problemas reais, aliando estética, funcionalidade e estabilidade operacional.
+Minha formação está sendo construída no Instituto Mauá de Tecnologia (IMT), onde curso Engenharia da Computação. Ao longo dessa trajetória, venho adquirindo uma base sólida e me preparando para os desafios do mercado de tecnologia.
+Atualmente, atuo na OST Tecnologia, onde sou responsável por garantir a estabilidade operacional, solucionar problemas de infraestrutura, desenvolver documentação técnica clara para a equipe e criar soluções — softwares — que automatizam processos e aumentam a eficiência da empresa.
+Estou em constante evolução, sempre buscando aprender mais e aplicar meus conhecimentos na criação de soluções que realmente façam a diferença.
+            </p>
+          </article>
+
+          <aside class="timeline-panel reveal" aria-label="Detalhes da trajetória profissional" data-i18n-aria-label="trajectory.timelineAria">
+            <div class="timeline-item">
+              <span class="timeline-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+              <div>
+                <strong data-i18n="trajectory.businessTitle">Negócios</strong>
+                <span data-i18n="trajectory.businessText">Leitura de contexto, dores do mercado e oportunidades de melhoria.</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+              <div>
+                <strong data-i18n="trajectory.infraTitle">Infraestrutura</strong>
+                <span data-i18n="trajectory.infraText">Operações estáveis, suporte as equipes e diagnósticos técnicos.</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <div>
+                <strong data-i18n="trajectory.devTitle">Desenvolvimento</strong>
+                <span data-i18n="trajectory.devText">Lógica, automação, ferramentas modernas e melhoria contínua.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="atuacao">
+      <div class="page-shell">
+        <div class="section-heading reveal">
+          <span class="section-kicker" data-i18n="work.kicker">O Que Eu Faço</span>
+          <h2 data-i18n="work.title">Atuação profissional orientado ao desempenho da empresa.</h2>
+          <p data-i18n="work.copy">Experiência prática em ambientes que exigem rapidez, clareza e responsabilidade operacional.Usado tanto no trabalho como para a faculdade</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="service-card reveal">
+            <span class="card-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+            <h3 data-i18n="work.card1Title">Infraestrutura e Suporte Avançado</h3>
+            <p data-i18n="work.card1Text">Atuação ativa na empresa OST, garantindo a continuidade das operações.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+            <h3 data-i18n="work.card2Title">Resolução de Problemas Críticos</h3>
+            <p data-i18n="work.card2Text">Experiência com redes corporativas, diagnósticos complexos de hardware e resolução de conflitos de segurança, como criptografia BitLocker.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="card-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+            <h3 data-i18n="work.card3Title">Documentação Técnica</h3>
+            <p data-i18n="work.card3Text">Criação de manuais e guias instrucionais claros para facilitar o fluxo de trabalho da empresa e para as novas gerações de profissionais.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="habilidades">
+      <div class="page-shell">
+        <div class="section-heading reveal">
+          <span class="section-kicker" data-i18n="skills.kicker">No Que Consigo Atuar Bem</span>
+          <h2 data-i18n="skills.title">Habilidades organizadas por contexto de entrega.</h2>
+          <p data-i18n="skills.copy">Conhecimentos técnicos e estratégicos juntos, para construir, manter e evoluir soluções. Cada dia a mais aprendendo e melhorando.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-group reveal">
+            <h3 data-i18n="skills.devTitle">Desenvolvimento &amp; Ferramentas</h3>
+            <div class="tag-list" aria-label="Habilidades de desenvolvimento e ferramentas" data-i18n-aria-label="skills.devAria">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag" data-i18n="skills.cmd">Terminais CMD</span>
+              <span class="tag" data-i18n="skills.logic">Lógica de Programação</span>
+              <span class="tag" data-i18n="skills.softwareEngineering">Engenharia de Software</span>
+            </div>
+          </article>
+
+          <article class="skill-group reveal">
+            <h3 data-i18n="skills.infraTitle">Infraestrutura de TI</h3>
+            <div class="tag-list" aria-label="Habilidades de infraestrutura de TI" data-i18n-aria-label="skills.infraAria">
+              <span class="tag" data-i18n="skills.maintenance">Manutenção de Hardware/Software</span>
+              <span class="tag" data-i18n="skills.networks">Redes(iniciante)</span>
+              <span class="tag">Troubleshooting</span>
+              <span class="tag" data-i18n="skills.os">Windows(bagagem maior)/Linux(pouco experiente)</span>
+            </div>
+          </article>
+
+          <article class="skill-group reveal">
+            <h3 data-i18n="skills.designTitle">Design &amp; Produto</h3>
+            <div class="tag-list" aria-label="Habilidades de design e produto" data-i18n-aria-label="skills.designAria">
+              <span class="tag" data-i18n="skills.empathy">Mapeamento de Empatia</span>
+              <span class="tag" data-i18n="skills.ui">Interfaces de Usuário</span>
+              <span class="tag" data-i18n="skills.rendering">Renderização</span>
+              <span class="tag" data-i18n="skills.visualDesign">Design Visual</span>
+            </div>
+          </article>
+
+          <article class="skill-group reveal">
+            <h3 data-i18n="skills.communicationTitle">Comunicação</h3>
+            <div class="tag-list" aria-label="Habilidades de comunicação" data-i18n-aria-label="skills.communicationAria">
+              <span class="tag" data-i18n="skills.english">Inglês Avançado</span>
+              <span class="tag" data-i18n="skills.communication">Comunicação Técnica</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="educacao">
+      <div class="page-shell">
+        <div class="section-heading reveal">
+          <span class="section-kicker" data-i18n="education.kicker">Formação Acadêmica</span>
+          <h2 data-i18n="education.title">Educação e Evolução Contínua.</h2>
+        </div>
+
+        <article class="education-card reveal">
+          <div class="education-top">
+            <span class="education-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+            <div>
+              <h3 data-i18n="education.course">Estudante de Engenharia de Computação no IMT - São Caetano do Sul.</h3>
+              <p data-i18n="education.copy">
+                Utilizando a base acadêmica para refinar conhecimentos técnicos e aprofundar estratégias de negócios, sempre aplicando a teoria em cenários práticos e reais.
+              </p>
+            </div>
+          </div>
+
+          <span class="education-status">
+            <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
+            <span data-i18n="education.status1">Aprendizado contínuo aplicado à prática</span>
+            <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
+            <span data-i18n="education.status2">Estudos constantes para aprimorar habilidades técnicas.</span>
+            <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
+            <span data-i18n="education.status3">Boa comunicação tranquila e expressiva.</span>
+          </span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contato">
+    <div class="page-shell footer-content reveal">
+      <h2 data-i18n="footer.title">Para falar comigo ou visitar minhas páginas:</h2>
+
+      <div class="social-links" aria-label="Links de contato" data-i18n-aria-label="footer.linksAria">
+        <!-- Substitua os links abaixo pelos seus perfis reais. -->
+        <a class="social-link" href="https://www.linkedin.com/in/alan-martins-leandro-7a34733a5/" target="_blank" rel="noreferrer">
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          LinkedIn
+        </a>
+        <a class="social-link" href="https://github.com/AlanML05" target="_blank" rel="noreferrer">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          GitHub
+        </a>
+        <a class="social-link" href="mailto:alanmartinsleandro2k5@gmail.com">
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          <span data-i18n="footer.email">E-mail</span>
+        </a>
+      </div>
+
+      <p class="copyright">
+        © <span id="year"></span> Alan ML. <span data-i18n="footer.rights">Todos os direitos reservados.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      pt: {
+        meta: {
+          title: "Portfólio - Alan ML | Tecnologia, Infraestrutura e Negócios",
+          description: "Portfólio pessoal focado em tecnologia, infraestrutura, desenvolvimento e visão de negócios.",
+        },
+        nav: {
+          aria: "Navegação principal",
+          backHome: "Voltar ao início",
+          linksAria: "Links da página",
+          trajectory: "Trajetória",
+          work: "Atuação",
+          skills: "Habilidades",
+          contact: "Contato",
+          language: "Idioma",
+        },
+        hero: {
+          eyebrow: "Olá, eu sou o Alan!",
+          title: "Unindo infraestrutura, desenvolvimento e visão de negócios para criar soluções que resolvem problemas reais.",
+          copy: "Tecnologia com repertório prático, olhar de produto e foco em entregar clareza, estabilidade e valor para pessoas e empresas.",
+          actions: "Ações principais",
+          primaryCta: "Conheça minha trajetória",
+          secondaryCta: "Fale Comigo",
+        },
+        profile: {
+          aria: "Foto e posicionamento profissional",
+          alt: "Foto profissional de Alan Martins Leandro",
+          noteTitle: "Infraestrutura, código e negócios",
+          noteText: "Tecnologia que inspira, Soluções que transformam.",
+        },
+        trajectory: {
+          kicker: "Minha Trajetória",
+          title: "Tecnologia com contexto, execução e presença crescente no mercado.",
+          story: "Tenho uma mentalidade focada em inovação e empreendedorismo. Minha jornada na tecnologia começou em 2022, quando passei a estudar e entender melhor esse mercado que cresce e se transforma a cada dia. Acredito na construção de tecnologias que resolvam problemas reais, aliando estética, funcionalidade e estabilidade operacional. Minha formação está sendo construída no Instituto Mauá de Tecnologia (IMT), onde curso Engenharia da Computação. Ao longo dessa trajetória, venho adquirindo uma base sólida e me preparando para os desafios do mercado de tecnologia. Atualmente, atuo na OST Tecnologia, onde sou responsável por garantir a estabilidade operacional, solucionar problemas de infraestrutura, desenvolver documentação técnica clara para a equipe e criar soluções, como softwares que automatizam processos e aumentam a eficiência da empresa. Estou em constante evolução, sempre buscando aprender mais e aplicar meus conhecimentos na criação de soluções que realmente façam a diferença.",
+          timelineAria: "Detalhes da trajetória profissional",
+          businessTitle: "Negócios",
+          businessText: "Leitura de contexto, dores do mercado e oportunidades de melhoria.",
+          infraTitle: "Infraestrutura",
+          infraText: "Operações estáveis, suporte às equipes e diagnósticos técnicos.",
+          devTitle: "Desenvolvimento",
+          devText: "Lógica, automação, ferramentas modernas e melhoria contínua.",
+        },
+        work: {
+          kicker: "O Que Eu Faço",
+          title: "Atuação profissional orientada ao desempenho da empresa.",
+          copy: "Experiência prática em ambientes que exigem rapidez, clareza e responsabilidade operacional, aplicada tanto no trabalho quanto na faculdade.",
+          card1Title: "Infraestrutura e Suporte Avançado",
+          card1Text: "Atuação ativa na empresa OST, garantindo a continuidade das operações.",
+          card2Title: "Resolução de Problemas Críticos",
+          card2Text: "Experiência com redes corporativas, diagnósticos complexos de hardware e resolução de conflitos de segurança, como criptografia BitLocker.",
+          card3Title: "Documentação Técnica",
+          card3Text: "Criação de manuais e guias instrucionais claros para facilitar o fluxo de trabalho da empresa e para as novas gerações de profissionais.",
+        },
+        skills: {
+          kicker: "No Que Consigo Atuar Bem",
+          title: "Habilidades organizadas por contexto de entrega.",
+          copy: "Conhecimentos técnicos e estratégicos juntos, para construir, manter e evoluir soluções. Cada dia a mais aprendendo e melhorando.",
+          devTitle: "Desenvolvimento & Ferramentas",
+          devAria: "Habilidades de desenvolvimento e ferramentas",
+          cmd: "Terminais CMD",
+          logic: "Lógica de Programação",
+          softwareEngineering: "Engenharia de Software",
+          infraTitle: "Infraestrutura de TI",
+          infraAria: "Habilidades de infraestrutura de TI",
+          maintenance: "Manutenção de Hardware/Software",
+          networks: "Redes (iniciante)",
+          os: "Windows (bagagem maior) / Linux (pouco experiente)",
+          designTitle: "Design & Produto",
+          designAria: "Habilidades de design e produto",
+          empathy: "Mapeamento de Empatia",
+          ui: "Interfaces de Usuário",
+          rendering: "Renderização",
+          visualDesign: "Design Visual",
+          communicationTitle: "Comunicação",
+          communicationAria: "Habilidades de comunicação",
+          english: "Inglês Avançado",
+          communication: "Comunicação Técnica",
+        },
+        education: {
+          kicker: "Formação Acadêmica",
+          title: "Educação e Evolução Contínua.",
+          course: "Estudante de Engenharia de Computação no IMT - São Caetano do Sul.",
+          copy: "Utilizando a base acadêmica para refinar conhecimentos técnicos e aprofundar estratégias de negócios, sempre aplicando a teoria em cenários práticos e reais.",
+          status1: "Aprendizado contínuo aplicado à prática",
+          status2: "Estudos constantes para aprimorar habilidades técnicas.",
+          status3: "Boa comunicação tranquila e expressiva.",
+        },
+        footer: {
+          title: "Para falar comigo ou visitar minhas páginas:",
+          linksAria: "Links de contato",
+          email: "E-mail",
+          rights: "Todos os direitos reservados.",
+        },
+      },
+      en: {
+        meta: {
+          title: "Portfolio - Alan ML | Technology, Infrastructure and Business",
+          description: "Personal portfolio focused on technology, infrastructure, development and business vision.",
+        },
+        nav: {
+          aria: "Main navigation",
+          backHome: "Back to home",
+          linksAria: "Page links",
+          trajectory: "Journey",
+          work: "Work",
+          skills: "Skills",
+          contact: "Contact",
+          language: "Language",
+        },
+        hero: {
+          eyebrow: "Hi, I'm Alan!",
+          title: "Bringing together infrastructure, development and business vision to create solutions that solve real problems.",
+          copy: "Technology with hands-on experience, product thinking, and a focus on delivering clarity, stability and value for people and companies.",
+          actions: "Main actions",
+          primaryCta: "Explore my journey",
+          secondaryCta: "Contact Me",
+        },
+        profile: {
+          aria: "Photo and professional positioning",
+          alt: "Professional photo of Alan Martins Leandro",
+          noteTitle: "Infrastructure, code and business",
+          noteText: "Technology that inspires, solutions that transform.",
+        },
+        trajectory: {
+          kicker: "My Journey",
+          title: "Technology with context, execution and growing presence in the market.",
+          story: "I have a mindset focused on innovation and entrepreneurship. My journey in technology began in 2022, when I started studying and better understanding a market that grows and changes every day. I believe in building technologies that solve real problems, combining aesthetics, functionality and operational stability. My academic path is being built at Instituto Mauá de Tecnologia (IMT), where I study Computer Engineering. Along this journey, I have been building a solid foundation and preparing for the challenges of the technology market. Today, I work at OST Tecnologia, where I help ensure operational stability, solve infrastructure problems, develop clear technical documentation for the team and create software solutions that automate processes and increase company efficiency. I am constantly evolving, always looking to learn more and apply my knowledge to create solutions that truly make a difference.",
+          timelineAria: "Professional journey details",
+          businessTitle: "Business",
+          businessText: "Reading context, market pain points and improvement opportunities.",
+          infraTitle: "Infrastructure",
+          infraText: "Stable operations, team support and technical diagnostics.",
+          devTitle: "Development",
+          devText: "Logic, automation, modern tools and continuous improvement.",
+        },
+        work: {
+          kicker: "What I Do",
+          title: "Professional work oriented toward company performance.",
+          copy: "Practical experience in environments that require speed, clarity and operational responsibility, applied both at work and in college.",
+          card1Title: "Infrastructure and Advanced Support",
+          card1Text: "Active work at OST, helping ensure continuity across operations.",
+          card2Title: "Critical Problem Solving",
+          card2Text: "Experience with corporate networks, complex hardware diagnostics and security conflict resolution, including BitLocker encryption.",
+          card3Title: "Technical Documentation",
+          card3Text: "Creation of clear manuals and instructional guides to improve company workflows and support new generations of professionals.",
+        },
+        skills: {
+          kicker: "Where I Perform Well",
+          title: "Skills organized by delivery context.",
+          copy: "Technical and strategic knowledge combined to build, maintain and evolve solutions. Learning more and improving every day.",
+          devTitle: "Development & Tools",
+          devAria: "Development and tools skills",
+          cmd: "CMD Terminals",
+          logic: "Programming Logic",
+          softwareEngineering: "Software Engineering",
+          infraTitle: "IT Infrastructure",
+          infraAria: "IT infrastructure skills",
+          maintenance: "Hardware/Software Maintenance",
+          networks: "Networking (beginner)",
+          os: "Windows (stronger background) / Linux (less experienced)",
+          designTitle: "Design & Product",
+          designAria: "Design and product skills",
+          empathy: "Empathy Mapping",
+          ui: "User Interfaces",
+          rendering: "Rendering",
+          visualDesign: "Visual Design",
+          communicationTitle: "Communication",
+          communicationAria: "Communication skills",
+          english: "Advanced English",
+          communication: "Technical Communication",
+        },
+        education: {
+          kicker: "Academic Background",
+          title: "Education and Continuous Growth.",
+          course: "Computer Engineering student at IMT - São Caetano do Sul.",
+          copy: "Using my academic foundation to refine technical knowledge and deepen business strategies, always applying theory in practical, real-world scenarios.",
+          status1: "Continuous learning applied to practice",
+          status2: "Constant study to improve technical skills.",
+          status3: "Calm, clear and expressive communication.",
+        },
+        footer: {
+          title: "To contact me or visit my pages:",
+          linksAria: "Contact links",
+          email: "Email",
+          rights: "All rights reserved.",
+        },
+      },
+    };
+
+    const languageOverlay = document.getElementById("languageOverlay");
+    const languageToggle = document.getElementById("languageToggle");
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    const savedLanguageKey = "alanPortfolioLanguage";
+
+    function getSavedLanguage() {
+      try {
+        return localStorage.getItem(savedLanguageKey);
+      } catch {
+        return null;
+      }
+    }
+
+    function saveLanguage(language) {
+      try {
+        localStorage.setItem(savedLanguageKey, language);
+      } catch {
+        // A página continua funcionando mesmo se o navegador bloquear o armazenamento local.
+      }
+    }
+
+    function getTranslation(source, path) {
+      return path.split(".").reduce((value, key) => value?.[key], source);
+    }
+
+    function openLanguageOverlay() {
+      languageOverlay.classList.remove("is-hidden");
+      document.body.classList.add("is-choosing-language");
+    }
+
+    function closeLanguageOverlay() {
+      languageOverlay.classList.add("is-hidden");
+      document.body.classList.remove("is-choosing-language");
+    }
+
+    function applyLanguage(language, shouldSave = true) {
+      const activeLanguage = translations[language] ? language : "pt";
+      const dictionary = translations[activeLanguage];
+
+      document.documentElement.lang = activeLanguage === "pt" ? "pt-BR" : "en";
+      document.title = dictionary.meta.title;
+
+      if (descriptionMeta) {
+        descriptionMeta.setAttribute("content", dictionary.meta.description);
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const translation = getTranslation(dictionary, element.dataset.i18n);
+
+        if (translation) {
+          element.textContent = translation;
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        const translation = getTranslation(dictionary, element.dataset.i18nAriaLabel);
+
+        if (translation) {
+          element.setAttribute("aria-label", translation);
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        const translation = getTranslation(dictionary, element.dataset.i18nAlt);
+
+        if (translation) {
+          element.setAttribute("alt", translation);
+        }
+      });
+
+      if (shouldSave) {
+        saveLanguage(activeLanguage);
+      }
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const storedLanguage = getSavedLanguage();
+    const savedLanguage = translations[storedLanguage] ? storedLanguage : null;
+    applyLanguage(savedLanguage || "pt", false);
+
+    if (savedLanguage) {
+      closeLanguageOverlay();
+    } else {
+      openLanguageOverlay();
+    }
+
+    document.querySelectorAll("[data-language-select]").forEach((button) => {
+      button.addEventListener("click", () => {
+        applyLanguage(button.dataset.languageSelect);
+        closeLanguageOverlay();
+      });
+    });
+
+    languageToggle.addEventListener("click", openLanguageOverlay);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && getSavedLanguage()) {
+        closeLanguageOverlay();
+      }
+    });
+
+    // Animação sutil de entrada ao rolar a página.
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.16,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+  </script>
+</body>
+</html>
